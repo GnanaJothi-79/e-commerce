@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <style>
+        /* CSS is embedded here for simplicity, or you can use a separate style.css file */
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f9; color: #333; }
+        header { background-color: #007bff; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: white; text-decoration: none; font-weight: bold; padding: 5px 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 15px 0; }
+        .cart-item-info { display: flex; align-items: center; gap: 15px; }
+        .cart-item-info img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+        .remove-btn { background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+        .cart-summary { margin-top: 20px; padding-top: 20px; border-top: 2px solid #007bff; text-align: right; }
+        #checkout-button { background-color: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1.1em; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Shopping Cart</h1>
+        <a href="shop.html">🛍️ Back to Shop</a>
+    </header>
+
+    <main class="container">
+        <div id="cart-items">
+            </div>
+        <div class="cart-summary">
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <button id="checkout-button">Checkout</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize the Cart page
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('cart-items')) {
+                renderCart();
+                document.getElementById('checkout-button').addEventListener('click', handleCheckout);
+            }
+        });
+    </script>
+</body>
+</html>
